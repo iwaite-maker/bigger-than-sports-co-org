@@ -172,4 +172,12 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('resize', onJourneyScroll);
     updateJourneyProgress();
   }
+
+  // Hero donation widget: starts collapsed on mobile (compact tap-to-expand
+  // card) so it doesn't push the photo below the fold, but stays fully open
+  // by default on desktop and for no-JS visitors either way.
+  var donateDisclosure = document.querySelector('.donate-disclosure');
+  if (donateDisclosure && window.innerWidth <= 900) {
+    donateDisclosure.removeAttribute('open');
+  }
 });
