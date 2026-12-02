@@ -175,18 +175,18 @@ section[id]{
 .hero p.lede{ font-family: 'Montserrat', sans-serif; max-width: 700px; margin: 28px 0 0; font-size: 1.1rem; color: var(--black); text-align: left; }
 .mobile-donate-btn{ display: none; }
 @media (max-width: 900px){
-  .hero{ min-height: 0; }
+  .hero{ min-height: 86vh; }
   .hero-split{
-    flex-direction: row; flex-wrap: wrap; align-items: flex-start;
-    min-height: 0; max-width: none; padding: 28px 20px 22px; gap: 14px;
+    display: block; position: static;
+    min-height: 86vh; max-width: none; padding: 28px 20px 24px;
   }
-  .hero-left{ flex: 1 1 54%; max-width: none; padding: 0; order: 1; }
+  .hero-left{ position: relative; z-index: 2; max-width: 64%; padding: 0; }
   .hero-left-inner{ margin-top: 0; }
   .hero-right{
-    flex: 0 0 42%; aspect-ratio: 4 / 5; order: 2;
-    border-radius: 14px; overflow: hidden;
+    position: absolute; inset: 0; z-index: 1;
+    border-radius: 0; overflow: hidden;
   }
-  .hero-right img{ object-position: top center; }
+  .hero-right img{ object-position: bottom right; }
   .hero h1{ text-align: left; text-transform: uppercase; white-space: normal; font-size: clamp(1rem, 7.4cqw, 1.5rem); color: #143e22; }
   .hero .sub{ font-size: clamp(0.85rem, 3vw, 1.05rem); margin-top: 10px; text-align: left; color: #143e22; }
   .hero p.lede{ text-align: left; }
