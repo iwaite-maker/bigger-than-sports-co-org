@@ -200,7 +200,9 @@ section[id]{
     display: inline-block;
     margin-top: 18px;
   }
-}.btn{
+}
+
+.btn{
   display: inline-block;
   background: var(--orange);
   color: var(--black);
