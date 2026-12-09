@@ -49,6 +49,58 @@
     instances.push({ measure: measure, update: update });
   }
 
+  // Lets a finger swipe left/right move between cards directly, as an
+  // alternative to scrolling down. It works by scrolling the page itself
+  // to the equivalent position for the next/previous card (the existing
+  // scroll listener then takes it from there) - so it's still the same
+  // pinned-scroll mechanism underneath, and still can't be swiped past
+  // the first or last card any more than it could be scrolled past them.
+  function attachSwipe(group) {
+    var startX = 0, startY = 0, tracking = false, horizontal = false;
+
+    group.sticky.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+      horizontal = false;
+    }, { passive: true });
+
+    group.sticky.addEventListener('touchmove', function (e) {
+      if (!tracking) return;
+      var dx = e.touches[0].clientX - startX;
+      var dy = e.touches[0].clientY - startY;
+      if (!horizontal && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+        horizontal = true;
+      }
+      // Only hijack the gesture once it's clearly a horizontal swipe, so a
+      // vertical drag still scrolls the page exactly as before, and a
+      // plain tap still opens the card's link.
+      if (horizontal) e.preventDefault();
+    }, { passive: false });
+
+    group.sticky.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      if (!horizontal) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) < 40) return;
+      stepCard(group, dx < 0 ? 1 : -1);
+    });
+  }
+
+  function stepCard(group, direction) {
+    var cardCount = group.track.children.length;
+    if (cardCount < 2) return;
+    var rect = group.spacer.getBoundingClientRect();
+    var scrolled = Math.max(0, -rect.top);
+    var progress = Math.max(0, Math.min(1, scrolled / group.moveDistance));
+    var currentIndex = Math.round(progress * (cardCount - 1));
+    var targetIndex = Math.max(0, Math.min(cardCount - 1, currentIndex + direction));
+    var targetScrolled = (targetIndex / (cardCount - 1)) * group.moveDistance;
+    window.scrollBy({ top: targetScrolled - scrolled, left: 0, behavior: 'smooth' });
+  }
+
   function buildGroup(groupCards) {
     var spacer = document.createElement('div');
     spacer.className = 'sj-spacer';
@@ -113,11 +165,13 @@
         phase2.classList.add('sj-revealed');
         viewAllRow.style.display = 'none';
         registerInstance(group2, perCardVh, firstN + 1, totalNum);
+        attachSwipe(group2);
       });
     }
 
     wrap.parentNode.replaceChild(container, wrap);
     registerInstance(group1, perCardVh, 1, totalNum);
+    attachSwipe(group1);
   }
 
   function init() {
