@@ -1325,6 +1325,17 @@ img.press-logo{ max-height: 135px; max-width: 320px; width: auto; height: auto; 
 /* The Diana Award is dense, fine-print artwork (a tall, narrow badge), needs real size to stay legible */
 img.diana-award{ height: 230px; max-height: 230px; width: auto; }
 
+/* Each press logo links out to its matching coverage; a gentle pop on hover/focus signals that */
+.press-logo-link{
+  display: inline-flex;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.press-logo-link:hover,
+.press-logo-link:focus-visible{
+  transform: scale(1.08);
+}
+
 @media (max-width: 700px){
   #recognition{ padding-top: 32px; padding-bottom: 32px; }
   .press-strip{ gap: 14px 20px; margin-top: 18px; }
@@ -1361,11 +1372,11 @@ img.diana-award{ height: 230px; max-height: 230px; width: auto; }
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    padding: 14px 0 0;
+    padding: 14px 18px 0;
     will-change: transform;
   }
-  .sj-track .event-card{ flex: 0 0 100%; }
-  .sj-track .news-card{ flex: 0 0 100%; }
+  .sj-track .event-card{ flex: 0 0 82%; }
+  .sj-track .news-card{ flex: 0 0 76%; }
   .sj-progress-wrap{
     position: absolute;
     bottom: 14px;
