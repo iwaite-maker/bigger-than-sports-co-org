@@ -1330,7 +1330,6 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
     background: #ffffff;
     color: #143e22;
     border: 2px solid var(--orange);
-    font-weight: 400;
   }
   .view-all-row .btn.sj-viewall-btn:hover{
     background: #143e22;
