@@ -1,0 +1,145 @@
+// ---- Mobile scroll-driven swipe test: Events & News & Stories ----
+// TEST ONLY. On mobile widths, replaces the native horizontal swipe strip
+// for Events and News & Stories with a scroll-jacked version: the first 8
+// cards pin in place and advance sideways as the visitor scrolls down,
+// with a counter + progress bar. After card 8, a "View All" button
+// appears; tapping it reveals the remaining cards with the same
+// scroll-driven behavior, while scrolling past the button without
+// tapping it continues straight down the page as normal.
+// Desktop (>700px) is completely untouched: this script does nothing
+// there, so the existing arrow-driven horizontal scroller still works.
+// To remove this test, delete this file and the one <script> tag that
+// references it in index.html, and the matching CSS block at the end of
+// style.css (search for "Mobile scroll-driven swipe test").
+(function () {
+  function isMobile() {
+    return window.matchMedia('(max-width: 700px)').matches;
+  }
+
+  var instances = [];
+
+  function registerInstance(group, perCardVh, startNum, totalNum) {
+    var cardCount = group.track.children.length;
+    if (cardCount === 0) return;
+
+    function measure() {
+      var vh = window.innerHeight;
+      group.spacer.style.height = Math.round(cardCount * vh * perCardVh) + 'px';
+      group.maxShift = Math.max(0, group.track.scrollWidth - group.sticky.clientWidth);
+    }
+    function update() {
+      var rect = group.spacer.getBoundingClientRect();
+      var scrollableDistance = group.spacer.offsetHeight - group.sticky.offsetHeight;
+      var progress = scrollableDistance <= 0 ? 0 : (-rect.top) / scrollableDistance;
+      progress = Math.max(0, Math.min(1, progress));
+      group.track.style.transform = 'translateX(' + (-progress * group.maxShift) + 'px)';
+      var current = Math.min(cardCount, Math.round(progress * (cardCount - 1)) + 1);
+      group.count.textContent = (startNum + current - 1) + ' / ' + totalNum;
+      group.fill.style.width = (progress * 100) + '%';
+    }
+    measure();
+    update();
+    instances.push({ measure: measure, update: update });
+  }
+
+  function buildGroup(groupCards) {
+    var spacer = document.createElement('div');
+    spacer.className = 'sj-spacer';
+    var sticky = document.createElement('div');
+    sticky.className = 'sj-sticky';
+    var hint = document.createElement('div');
+    hint.className = 'sj-hint';
+    hint.textContent = 'Keep scrolling ↓';
+    var track = document.createElement('div');
+    track.className = 'sj-track';
+    groupCards.forEach(function (c) { track.appendChild(c); });
+    var progWrap = document.createElement('div');
+    progWrap.className = 'sj-progress-wrap';
+    var count = document.createElement('div');
+    count.className = 'sj-count';
+    var bar = document.createElement('div');
+    bar.className = 'sj-bar';
+    var fill = document.createElement('div');
+    fill.className = 'sj-bar-fill';
+    bar.appendChild(fill);
+    progWrap.appendChild(count);
+    progWrap.appendChild(bar);
+    sticky.appendChild(hint);
+    sticky.appendChild(track);
+    sticky.appendChild(progWrap);
+    spacer.appendChild(sticky);
+    return { spacer: spacer, sticky: sticky, track: track, count: count, fill: fill };
+  }
+
+  function convert(wrapSelector, scrollSelector, cardSelector, firstN, perCardVh, viewAllText) {
+    var wrap = document.querySelector(wrapSelector);
+    if (!wrap) return;
+    var scroller = wrap.querySelector(scrollSelector);
+    if (!scroller) return;
+    var cards = Array.prototype.slice.call(scroller.querySelectorAll(cardSelector));
+    if (cards.length === 0) return;
+
+    var container = document.createElement('div');
+    container.className = 'sj-container';
+
+    var totalNum = cards.length;
+    var firstCards = cards.slice(0, firstN);
+    var restCards = cards.slice(firstN);
+
+    var group1 = buildGroup(firstCards);
+    container.appendChild(group1.spacer);
+
+    if (restCards.length > 0) {
+      var viewAllRow = document.createElement('div');
+      viewAllRow.className = 'view-all-row';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-tan-outline sj-viewall-btn';
+      btn.textContent = viewAllText;
+      var hintText = document.createElement('span');
+      hintText.className = 'sj-hint-text';
+      hintText.textContent = 'or keep scrolling to move on';
+      viewAllRow.appendChild(btn);
+      viewAllRow.appendChild(hintText);
+      container.appendChild(viewAllRow);
+
+      var phase2 = document.createElement('div');
+      phase2.className = 'sj-phase2';
+      var group2 = buildGroup(restCards);
+      phase2.appendChild(group2.spacer);
+      container.appendChild(phase2);
+
+      btn.addEventListener('click', function () {
+        if (phase2.classList.contains('sj-revealed')) return;
+        phase2.classList.add('sj-revealed');
+        viewAllRow.style.display = 'none';
+        registerInstance(group2, perCardVh, firstN + 1, totalNum);
+      });
+    }
+
+    wrap.parentNode.replaceChild(container, wrap);
+    registerInstance(group1, perCardVh, 1, totalNum);
+  }
+
+  function init() {
+    if (!isMobile()) return;
+    convert('.events-scroll-wrap', '.events-scroll', '.event-card', 8, 0.55, 'View All Events');
+    convert('.news-scroll-wrap', '.news-scroll', '.news-card', 8, 0.42, 'View All Stories');
+
+    if (instances.length === 0) return;
+    window.addEventListener('resize', function () {
+      instances.forEach(function (i) { i.measure(); i.update(); });
+    });
+    window.addEventListener('scroll', function () {
+      window.requestAnimationFrame(function () {
+        instances.forEach(function (i) { i.update(); });
+      });
+    }, { passive: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

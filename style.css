@@ -1272,3 +1272,77 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   .faq-question{ font-size: 0.98rem; padding: 18px 2px; gap: 12px; }
   .faq-answer p{ padding-right: 0; font-size: 0.93rem; }
 }
+
+/* ======================================================================
+   TEST ONLY - Mobile scroll-driven swipe test (Events & News & Stories)
+   Built by mobile-scroll-swipe.js, which only runs at mobile widths and
+   leaves the desktop arrow-scroller completely untouched. To remove this
+   test: delete mobile-scroll-swipe.js, its <script> tag in index.html,
+   and this whole block down to the matching end marker below.
+   ====================================================================== */
+@media (max-width: 700px){
+  .sj-spacer{ position: relative; }
+  .sj-sticky{
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-height: 760px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+  }
+  .sj-hint{
+    position: absolute;
+    top: 10px;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--orange-dark);
+    opacity: 0.9;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .sj-track{
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    padding: 0 18px;
+    will-change: transform;
+  }
+  .sj-track .event-card{ flex: 0 0 82%; }
+  .sj-track .news-card{ flex: 0 0 76%; }
+  .sj-progress-wrap{
+    position: absolute;
+    bottom: 14px;
+    left: 18px; right: 18px;
+    z-index: 3;
+  }
+  .sj-count{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #143e22;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .sj-bar{ height: 4px; background: #e9e2cf; border-radius: 2px; overflow: hidden; }
+  .sj-bar-fill{ height: 100%; width: 0%; background: var(--orange); border-radius: 2px; }
+  .view-all-row{ padding: 20px 18px 6px; text-align: center; }
+  .view-all-row .btn{ margin-top: 0; display: inline-flex; align-items: center; gap: 8px; }
+  .view-all-row .sj-hint-text{
+    display: block;
+    margin-top: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    color: #888;
+  }
+  .sj-phase2{ display: none; }
+  .sj-phase2.sj-revealed{ display: block; }
+}
+/* ---------- end mobile scroll-driven swipe test ---------- */
