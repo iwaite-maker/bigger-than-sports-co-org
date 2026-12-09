@@ -1295,7 +1295,7 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   }
   .sj-track{
     display: flex;
-    align-items: stretch;
+    align-items: flex-start;
     gap: 14px;
     padding: 14px 18px 0;
     will-change: transform;
@@ -1320,6 +1320,22 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   .sj-bar-fill{ height: 100%; width: 0%; background: var(--orange); border-radius: 2px; }
   .view-all-row{ padding: 20px 18px 6px; text-align: center; }
   .view-all-row .btn{ margin-top: 0; display: inline-flex; align-items: center; gap: 8px; }
+  /* Match the "Sponsor an Event" button exactly: white bg, tan border, dark
+     green on hover. Explicit reset because <button> needs it where <a class="btn">
+     elsewhere on the site does not. */
+  .view-all-row .btn.sj-viewall-btn{
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: #ffffff;
+    color: #143e22;
+    border: 2px solid var(--orange);
+  }
+  .view-all-row .btn.sj-viewall-btn:hover{
+    background: #143e22;
+    color: #ffffff;
+    border-color: #143e22;
+  }
   .sj-phase2{ display: none; }
   .sj-phase2.sj-revealed{ display: block; }
 }
