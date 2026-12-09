@@ -1259,6 +1259,13 @@ footer.site-footer .ein{ opacity: 0.6; margin-top: 10px; }
   line-height: 1.65;
   color: #333333;
 }
+.faq-answer p a{
+  color: #143e22;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.faq-answer p a:hover{ color: var(--orange); }
 .faq-item.open .faq-answer{ max-height: 700px; }
 @media (max-width: 640px){
   .faq-question{ font-size: 0.98rem; padding: 18px 2px; gap: 12px; }
