@@ -471,8 +471,6 @@ footer.site-footer .social-icons img{ width: 26px; height: 26px; opacity: 0.85; 
 footer.site-footer .social-icons a:hover img{ opacity: 1; }
 footer.site-footer .ein{ opacity: 0.6; margin-top: 10px; }
 footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
-footer.site-footer .footer-email a{ text-decoration: underline; text-underline-offset: 2px; }
-footer.site-footer .footer-email a:hover{ color: var(--orange); }
 
 /* ---------- utility ---------- */
 .mt-0{ margin-top: 0; }
