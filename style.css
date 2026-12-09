@@ -903,7 +903,7 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   padding: 12px;
   text-align: center;
   background: rgba(17,17,17,0.62);
-  color: var(--white);
+  color: #ffffff;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -934,7 +934,7 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   width: 26px;
   height: 26px;
   margin-left: 3px;
-  fill: var(--white);
+  fill: #ffffff;
 }
 .news-card:hover .news-click-arrow,
 .news-card:focus-visible .news-click-arrow{
