@@ -903,7 +903,7 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   padding: 12px;
   text-align: center;
   background: rgba(17,17,17,0.62);
-  color: var(--white);
+  color: #ffffff;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -934,7 +934,7 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   width: 26px;
   height: 26px;
   margin-left: 3px;
-  fill: var(--white);
+  fill: #ffffff;
 }
 .news-card:hover .news-click-arrow,
 .news-card:focus-visible .news-click-arrow{
@@ -1301,7 +1301,7 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   margin-right: 10px;
 }
 
-/* plain logos, transparent, no chip background — sit right on the beige */
+/* plain logos, transparent, no chip background, sit right on the beige */
 .press-logo{
   height: 135px;
   display: flex;
@@ -1317,7 +1317,7 @@ img.press-logo{ max-height: 135px; max-width: 320px; width: auto; height: auto; 
 .espys-pair img:last-child{ max-width: 250px; }
 .pair-divider{ width: 1px; height: 58%; background: rgba(20,62,34,0.28); }
 
-/* The Diana Award is dense, fine-print artwork (a tall, narrow badge) — needs real size to stay legible */
+/* The Diana Award is dense, fine-print artwork (a tall, narrow badge), needs real size to stay legible */
 img.diana-award{ height: 230px; max-height: 230px; width: auto; }
 
 @media (max-width: 700px){
@@ -1381,7 +1381,10 @@ img.diana-award{ height: 230px; max-height: 230px; width: auto; }
   .view-all-row .btn{ margin-top: 0; display: inline-flex; align-items: center; gap: 8px; }
   /* Match the "Sponsor an Event" button exactly: white bg, tan border, dark
      green on hover. Explicit reset because <button> needs it where <a class="btn">
-     elsewhere on the site does not. */
+     elsewhere on the site does not - browsers give <button> a system UI font
+     by default instead of inheriting the page font, which is what was making
+     this look bolder/heavier than the <a class="btn"> buttons even at the
+     same font-weight. */
   .view-all-row .btn.sj-viewall-btn{
     appearance: none;
     -webkit-appearance: none;
@@ -1389,6 +1392,7 @@ img.diana-award{ height: 230px; max-height: 230px; width: auto; }
     background: #ffffff;
     color: #143e22;
     border: 2px solid var(--orange);
+    font-family: inherit;
   }
   .view-all-row .btn.sj-viewall-btn:hover{
     background: #143e22;
