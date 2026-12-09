@@ -47,9 +47,6 @@
     spacer.className = 'sj-spacer';
     var sticky = document.createElement('div');
     sticky.className = 'sj-sticky';
-    var hint = document.createElement('div');
-    hint.className = 'sj-hint';
-    hint.textContent = 'Keep scrolling ↓';
     var track = document.createElement('div');
     track.className = 'sj-track';
     groupCards.forEach(function (c) { track.appendChild(c); });
@@ -64,7 +61,6 @@
     bar.appendChild(fill);
     progWrap.appendChild(count);
     progWrap.appendChild(bar);
-    sticky.appendChild(hint);
     sticky.appendChild(track);
     sticky.appendChild(progWrap);
     spacer.appendChild(sticky);
@@ -96,11 +92,7 @@
       btn.type = 'button';
       btn.className = 'btn btn-tan-outline sj-viewall-btn';
       btn.textContent = viewAllText;
-      var hintText = document.createElement('span');
-      hintText.className = 'sj-hint-text';
-      hintText.textContent = 'or keep scrolling to move on';
       viewAllRow.appendChild(btn);
-      viewAllRow.appendChild(hintText);
       container.appendChild(viewAllRow);
 
       var phase2 = document.createElement('div');
