@@ -22,16 +22,23 @@
     var cardCount = group.track.children.length;
     if (cardCount === 0) return;
 
+    // The track shifts fully into view over "moveDistance" of scrolling
+    // (same pacing as before), then the spacer adds a bit of extra height
+    // (half a card's worth of scroll) during which the sticky card stays
+    // pinned and fully visible before releasing into normal page scroll -
+    // without this, the last card was swept away the instant it arrived.
     function measure() {
       var vh = window.innerHeight;
-      group.spacer.style.height = Math.round(cardCount * vh * perCardVh) + 'px';
+      var baseHeight = cardCount * vh * perCardVh;
+      var dwellHeight = vh * perCardVh * 0.5;
+      group.spacer.style.height = Math.round(baseHeight + dwellHeight) + 'px';
+      group.moveDistance = Math.max(1, baseHeight - group.sticky.offsetHeight);
       group.maxShift = Math.max(0, group.track.scrollWidth - group.sticky.clientWidth);
     }
     function update() {
       var rect = group.spacer.getBoundingClientRect();
-      var scrollableDistance = group.spacer.offsetHeight - group.sticky.offsetHeight;
-      var progress = scrollableDistance <= 0 ? 0 : (-rect.top) / scrollableDistance;
-      progress = Math.max(0, Math.min(1, progress));
+      var scrolled = Math.max(0, -rect.top);
+      var progress = Math.max(0, Math.min(1, scrolled / group.moveDistance));
       group.track.style.transform = 'translateX(' + (-progress * group.maxShift) + 'px)';
       var current = Math.min(cardCount, Math.round(progress * (cardCount - 1)) + 1);
       group.count.textContent = (startNum + current - 1) + ' / ' + totalNum;
