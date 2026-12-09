@@ -1198,6 +1198,11 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   }
   .event-gallery-btn{ padding: 9px 22px; font-size: 0.8rem; }
 }
+/* mobile-event-gallery.js moves the Gallery button out of the photo overlay
+   and appends it to the card, under the location line, on mobile widths. */
+@media (max-width: 700px){
+  .event-gallery-btn-below{ margin-top: 12px; }
+}
 
 /* ---------- Color inversion: all CTA buttons are white background / green text ---------- */
 .btn,
