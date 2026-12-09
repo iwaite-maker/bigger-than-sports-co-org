@@ -1408,3 +1408,11 @@ img.diana-award{ height: 230px; max-height: 230px; width: auto; }
   .sj-phase2.sj-revealed{ display: block; }
 }
 /* ---------- end mobile scroll-driven swipe test ---------- */
+
+/* Scoped fix: News & Stories mobile scroll panel had far more blank space
+   below the cards than Events, because .sj-sticky's shared 650px max-height
+   was sized for Events' taller cards. Scoped to #news only so Events'
+   pinned panel (and the shared test block above) is untouched. */
+@media (max-width: 700px){
+  #news .sj-sticky{ max-height: 400px; }
+}
