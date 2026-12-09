@@ -934,7 +934,7 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   width: 26px;
   height: 26px;
   margin-left: 3px;
-  fill: #ffffff;
+  fill: var(--white);
 }
 .news-card:hover .news-click-arrow,
 .news-card:focus-visible .news-click-arrow{
@@ -1322,10 +1322,7 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   .view-all-row .btn{ margin-top: 0; display: inline-flex; align-items: center; gap: 8px; }
   /* Match the "Sponsor an Event" button exactly: white bg, tan border, dark
      green on hover. Explicit reset because <button> needs it where <a class="btn">
-     elsewhere on the site does not - browsers give <button> a system UI font
-     by default instead of inheriting the page font, which is what was making
-     this look bolder/heavier than the <a class="btn"> buttons even at the
-     same font-weight. */
+     elsewhere on the site does not. */
   .view-all-row .btn.sj-viewall-btn{
     appearance: none;
     -webkit-appearance: none;
@@ -1333,7 +1330,6 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
     background: #ffffff;
     color: #143e22;
     border: 2px solid var(--orange);
-    font-family: inherit;
   }
   .view-all-row .btn.sj-viewall-btn:hover{
     background: #143e22;
