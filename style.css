@@ -903,7 +903,7 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   padding: 12px;
   text-align: center;
   background: rgba(17,17,17,0.62);
-  color: #ffffff;
+  color: var(--white);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1271,6 +1271,65 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
 @media (max-width: 640px){
   .faq-question{ font-size: 0.98rem; padding: 18px 2px; gap: 12px; }
   .faq-answer p{ padding-right: 0; font-size: 0.93rem; }
+}
+
+/* ---------- Recognition / As Seen On (The World Is Taking Notice) ---------- */
+.section-beige{
+  background: #ffffff;
+  color: #143e22;
+}
+
+#recognition{ padding-top: 48px; padding-bottom: 48px; }
+
+.press-strip{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px 44px;
+  margin: 30px auto 0;
+  max-width: 1360px;
+}
+.as-seen-on-label{
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1.5rem;
+  color: #143e22;
+  white-space: nowrap;
+  margin-right: 10px;
+}
+
+/* plain logos, transparent, no chip background — sit right on the beige */
+.press-logo{
+  height: 135px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+img.press-logo{ max-height: 135px; max-width: 320px; width: auto; height: auto; object-fit: contain; }
+
+/* The ESPYs + Sports Humanitarian Awards lockup, kept as one paired unit */
+.espys-pair{ gap: 22px; }
+.espys-pair img{ max-height: 100%; width: auto; object-fit: contain; }
+.espys-pair img:first-child{ max-width: 128px; }
+.espys-pair img:last-child{ max-width: 250px; }
+.pair-divider{ width: 1px; height: 58%; background: rgba(20,62,34,0.28); }
+
+/* The Diana Award is dense, fine-print artwork (a tall, narrow badge) — needs real size to stay legible */
+img.diana-award{ height: 230px; max-height: 230px; width: auto; }
+
+@media (max-width: 700px){
+  #recognition{ padding-top: 32px; padding-bottom: 32px; }
+  .press-strip{ gap: 14px 20px; margin-top: 18px; }
+  .as-seen-on-label{ font-size: 1.1rem; width: 100%; text-align: center; margin: 0 0 4px; }
+  .press-logo{ height: 64px; }
+  img.press-logo{ max-height: 64px; max-width: 165px; }
+  .espys-pair{ gap: 12px; }
+  .espys-pair img:first-child{ max-width: 62px; }
+  .espys-pair img:last-child{ max-width: 122px; }
+  img.diana-award{ height: 118px; max-height: 118px; width: auto; }
 }
 
 /* ======================================================================
