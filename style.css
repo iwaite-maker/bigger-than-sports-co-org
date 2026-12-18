@@ -545,7 +545,7 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
     background-repeat: no-repeat;
   }
   .overlay-section.foundation .overlay-bg::after{
-    background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.14) 25%, rgba(0,0,0,0.22) 60%, rgba(0,0,0,0.55) 100%);
+    background: linear-gradient(180deg, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.09) 60%, rgba(0,0,0,0.30) 100%);
   }
   .overlay-section.foundation .overlay-content{
     position: absolute;
