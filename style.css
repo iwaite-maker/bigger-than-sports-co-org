@@ -523,49 +523,44 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   margin: 0 auto 30px;
   letter-spacing: normal;
 }
-/* Mobile only: show the whole Foundation photo (no side cropping) by shrinking
-   the section and switching to a contained, letterboxed image instead of a
-   cover-cropped one; desktop keeps the original cover crop. */
+/* Mobile only: lock the Foundation section's own aspect ratio to the photo's
+   real aspect ratio, so the section's box always matches the image exactly —
+   no cropping, no letterboxing, no gap, ever, at any phone width. Text is
+   pulled out of normal flow and absolutely positioned over the photo instead
+   of padding-driven, since the section's height is now set by aspect-ratio,
+   not by its content. Desktop is untouched and keeps the original cover crop
+   with document-flow padding. */
 @media (max-width: 700px){
   .overlay-section.foundation{
-    padding-top: 195px;
-    padding-bottom: 42px;
+    padding-top: 0;
+    padding-bottom: 0;
+    aspect-ratio: 2298 / 2576;
+  }
+  .overlay-section.foundation .overlay-bg::before{
+    content: none;
   }
   .overlay-section.foundation .overlay-bg{
-    background: none;
-  }
-  /* Blurred, duplicated copy of the same photo fills in behind it so any
-     leftover edge (top/bottom or sides, depending on phone width) reads as
-     part of the photo instead of a flat black bar. */
-  .overlay-section.foundation .overlay-bg::before{
-    content: "";
-    position: absolute;
-    inset: -25px;
-    background-image: url('program-results-group-certificates.jpg');
     background-size: cover;
     background-position: center;
-    filter: blur(24px) brightness(0.6) saturate(1.05);
-    transform: scale(1.08);
+    background-repeat: no-repeat;
   }
   .overlay-section.foundation .overlay-bg::after{
-    content: "";
+    background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.14) 25%, rgba(0,0,0,0.22) 60%, rgba(0,0,0,0.55) 100%);
+  }
+  .overlay-section.foundation .overlay-content{
     position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.14) 25%, rgba(0,0,0,0.22) 60%, rgba(0,0,0,0.48) 100%),
-      url('program-results-group-certificates.jpg');
-    background-size: auto, contain;
-    background-position: center, center top;
-    background-repeat: no-repeat, no-repeat;
+    top: 182px;
+    left: 24px;
+    right: 24px;
   }
   .overlay-section.foundation .overlay-content p.statement{
-    font-size: clamp(1.25rem, 6.2vw, 1.7rem);
-    margin-bottom: 18px;
+    font-size: clamp(1.1rem, 5.4vw, 1.5rem);
+    margin-bottom: 14px;
   }
   .overlay-section.foundation .overlay-content .btn{
-    font-size: 0.8rem;
-    padding: 11px 22px;
-    margin-top: 16px;
+    font-size: 0.75rem;
+    padding: 10px 18px;
+    margin-top: 10px;
   }
   /* Mission statement heading: balance line lengths so it doesn't go
      wide/narrow/wide down the paragraph. */
