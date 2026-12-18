@@ -529,13 +529,34 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
 @media (max-width: 700px){
   .overlay-section.foundation{
     padding-top: 195px;
-    padding-bottom: 55px;
+    padding-bottom: 42px;
   }
   .overlay-section.foundation .overlay-bg{
-    background-size: contain;
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-color: #1c2318;
+    background: none;
+  }
+  /* Blurred, duplicated copy of the same photo fills in behind it so any
+     leftover edge (top/bottom or sides, depending on phone width) reads as
+     part of the photo instead of a flat black bar. */
+  .overlay-section.foundation .overlay-bg::before{
+    content: "";
+    position: absolute;
+    inset: -25px;
+    background-image: url('program-results-group-certificates.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(24px) brightness(0.6) saturate(1.05);
+    transform: scale(1.08);
+  }
+  .overlay-section.foundation .overlay-bg::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.14) 25%, rgba(0,0,0,0.22) 60%, rgba(0,0,0,0.48) 100%),
+      url('program-results-group-certificates.jpg');
+    background-size: auto, contain;
+    background-position: center, center top;
+    background-repeat: no-repeat, no-repeat;
   }
   .overlay-section.foundation .overlay-content p.statement{
     font-size: clamp(1.25rem, 6.2vw, 1.7rem);
