@@ -523,6 +523,35 @@ footer.site-footer .footer-email{ opacity: 0.85; margin: 2px 0 0; }
   margin: 0 auto 30px;
   letter-spacing: normal;
 }
+/* Mobile only: show the whole Foundation photo (no side cropping) by shrinking
+   the section and switching to a contained, letterboxed image instead of a
+   cover-cropped one; desktop keeps the original cover crop. */
+@media (max-width: 700px){
+  .overlay-section.foundation{
+    padding-top: 140px;
+    padding-bottom: 50px;
+  }
+  .overlay-section.foundation .overlay-bg{
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #10140f;
+  }
+  .overlay-section.foundation .overlay-content p.statement{
+    font-size: clamp(1.25rem, 6.2vw, 1.7rem);
+    margin-bottom: 18px;
+  }
+  .overlay-section.foundation .overlay-content .btn{
+    font-size: 0.8rem;
+    padding: 11px 22px;
+    margin-top: 16px;
+  }
+  /* Mission statement heading: balance line lengths so it doesn't go
+     wide/narrow/wide down the paragraph. */
+  #what-we-do h2.section-title{
+    text-wrap: balance;
+  }
+}
 .donation-widget{
     margin-top: 8px;
 }
